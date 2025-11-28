@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kt-mktwatch-reorg"
+version = "0.1.0"
+description = "Kite Marketwatch sector categorization CLI"
+requires-python = ">=3.10"
+dependencies = [
+    "kiteconnect>=5.0.0",
+    "click>=8.0.0",
+]
+
+[project.scripts]
+dump-mktwatch = "mktwatch.cli:dump_mktwatch"
+apply-categorization = "mktwatch.cli:apply_categorization"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mktwatch"]

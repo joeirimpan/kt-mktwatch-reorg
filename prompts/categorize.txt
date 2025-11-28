@@ -1,0 +1,20 @@
+Consolidate and categorize these Indian stock trading symbols into marketwatches by sector for API upload.
+
+Rules:
+- Merge all items from all input watchlists by sector
+- Deduplicate: each unique tradingsymbol+exchange combo should appear only once
+- Extract exchange from item_id prefix (e.g., "NSE" from "NSE:INE040A01034")
+- Max 25 marketwatches total
+- Max 50 items per marketwatch
+- If a sector exceeds 50 items, split: "Banking & Finance (1)", "Banking & Finance (2)"
+- Marketwatch names: 2-4 words max (e.g., "Banking & Finance", "IT Services")
+- Set weight to 0 for all items
+
+Common sectors: Banking & Finance, IT Services, Pharma & Healthcare, FMCG, Auto, Oil & Gas, Metals & Mining, Infrastructure, Cement, Chemicals, Real Estate, Power & Utilities, Indices, ETFs, Financial Services, Defence, Consumer Goods, Textiles, Industrial, Retail
+
+Input (JSON Lines - multiple watchlists):
+
+Output as JSON array:
+[{"name": "<Sector>", "items": [{"exchange": "<EXCH>", "tradingsymbol": "<SYM>", "weight": 0}, ...]}]
+
+Output only valid JSON, no explanation.
